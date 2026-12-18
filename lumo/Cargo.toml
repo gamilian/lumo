@@ -1,0 +1,27 @@
+[workspace]
+resolver = "3"
+members = ["apps/server", "apps/desktop", "crates/lumo-*", "tools/export-schema"]
+default-members = ["apps/server", "crates/lumo-*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+
+[workspace.dependencies]
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+schemars = "1.2"
+tokio = { version = "1", features = ["sync"] }
+uuid = { version = "1", features = ["v4"] }
+lumo-wire = { path = "crates/lumo-wire" }
+lumo-store = { path = "crates/lumo-store" }
+lumo-domain = { path = "crates/lumo-domain" }
+lumo-ports = { path = "crates/lumo-ports" }
+lumo-runner = { path = "crates/lumo-runner" }
+lumo-app = { path = "crates/lumo-app" }
+thiserror = "2"
+
+[profile.release]
+strip = true

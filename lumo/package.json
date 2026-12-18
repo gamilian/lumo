@@ -1,0 +1,39 @@
+{
+  "name": "lumo",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "contracts:generate": "node tools/generate/contract.mjs",
+    "contracts:check": "node tools/generate/contract.mjs --check",
+    "check": "cargo fmt --all -- --check && cargo clippy --workspace --all-targets --locked -- -D warnings && pnpm run contracts:check && pnpm -r run typecheck && prettier --check apps/feishu/src apps/feishu/test apps/web/src apps/desktop/launcher apps/desktop/tauri.conf.json packages/*/src tools",
+    "test": "cargo test --workspace --locked && vitest run",
+    "bundle:server": "pnpm --filter @lumo/web build && cargo build --locked --release -p lumo-server --features webui",
+    "test:dsh": "cargo build --locked -p lumo-server && LUMO_TEST_BINARY=target/debug/lumo-server LUMO_DSH_BINARY=$(command -v dsh) node --test tools/dsh.local.mjs",
+    "test:pi": "cargo build --locked -p lumo-server && LUMO_TEST_BINARY=target/debug/lumo-server LUMO_PI_BINARY=$(command -v pi) node --test tools/pi.local.mjs",
+    "test:codex": "cargo build --locked -p lumo-server && LUMO_TEST_BINARY=target/debug/lumo-server node --test tools/codex.local.mjs",
+    "test:feishu": "cargo build --locked -p lumo-server && LUMO_TEST_BINARY=target/debug/lumo-server node --test tools/feishu.e2e.mjs tools/connect.e2e.mjs",
+    "test:tasks": "cargo build --locked -p lumo-server --features test-hooks && LUMO_TEST_BINARY=target/debug/lumo-server node --test tools/agents.e2e.mjs tools/native-history.e2e.mjs tools/bridge.e2e.mjs tools/tasks.e2e.mjs tools/settlement.e2e.mjs tools/cleanup.e2e.mjs tools/terminal.e2e.mjs tools/codex.e2e.mjs tools/queue.e2e.mjs tools/git.e2e.mjs tools/setup.e2e.mjs tools/files.e2e.mjs tools/attachments.e2e.mjs tools/changes.e2e.mjs tools/round.e2e.mjs tools/commit.e2e.mjs tools/lifecycle.e2e.mjs",
+    "test:recovery": "node --test tools/recovery.e2e.mjs",
+    "test:ssh": "node --test tools/ssh.e2e.mjs",
+    "test:upgrade:native": "node --test tools/native.upgrade.mjs",
+    "test:upgrade:files": "node --test tools/changes.upgrade.mjs",
+    "test:upgrade:commits": "node --test tools/commit.upgrade.mjs",
+    "test:compat": "node --test tools/files.compat.mjs",
+    "test:bundle": "node --test tools/agents.browser.mjs tools/bundle.e2e.mjs tools/terminal.browser.mjs tools/git.browser.mjs tools/setup.browser.mjs tools/files.browser.mjs",
+    "test:desktop": "pnpm --filter @lumo/web build && cargo build --locked -p lumo-server --features webui && cargo build --locked -p lumo-desktop --features desktop-probe && LUMO_DESKTOP_PROBE=target/debug/lumo-desktop LUMO_TEST_BINARY=target/debug/lumo-server node --test tools/desktop.e2e.mjs",
+    "package:feishu": "pnpm --filter @lumo/feishu typecheck && node tools/package-feishu.mjs",
+    "package:desktop": "pnpm run bundle:server && cargo build --locked --release -p lumo-desktop && node tools/package-desktop.mjs",
+    "package:server": "pnpm run bundle:server && node tools/package.mjs"
+  },
+  "devDependencies": {
+    "prettier": "3.9.5",
+    "playwright": "1.66.0",
+    "rolldown": "1.4.0",
+    "ws": "8.23.2",
+    "protobufjs": "7.6.6",
+    "vite": "8.4.2",
+    "vitest": "4.1.12",
+    "typescript": "5.9.3"
+  }
+}

@@ -1,0 +1,6 @@
+/target/
+/apps/web/dist/
+/apps/desktop/gen/
+*.tsbuildinfo
+/.lumo-dev/
+/artifacts/

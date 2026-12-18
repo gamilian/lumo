@@ -1,0 +1,23 @@
+[package]
+name = "lumo-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lumo-domain.workspace = true
+sha2="0.10"
+serde_json.workspace=true
+image={version="0.25.10",default-features=false,features=["jpeg","png"]}
+uuid.workspace=true
+rustix = { version="1", features=["fs"] }
+lumo-ports.workspace = true
+tokio = { workspace=true, features=["time","rt","macros","fs"] }
+
+[dev-dependencies]
+tokio = { workspace=true, features=["test-util"] }
+tempfile="3"
+
+[features]
+test-hooks=[]

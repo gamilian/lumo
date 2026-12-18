@@ -1,0 +1,27 @@
+[package]
+name = "lumo-server"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lumo-wire.workspace = true
+lumo-store.workspace = true
+lumo-app.workspace = true
+lumo-runner.workspace = true
+serde_json.workspace = true
+sha2="0.10"
+rustix = {version="1",features=["fs","process"]}
+anyhow.workspace = true
+axum = { version = "0.8", default-features = false, features = ["json","query","http1","tokio","ws"] }
+clap = { version = "4", features = ["derive"] }
+tokio = { workspace = true, features = ["macros","rt-multi-thread","signal","net","time","process","io-util","fs"] }
+uuid.workspace = true
+serde.workspace = true
+include_dir = { version = "0.7", optional = true }
+mime_guess = { version = "2", optional = true }
+
+[features]
+test-hooks = ["lumo-app/test-hooks", "lumo-runner/test-hooks"]
+webui = ["dep:include_dir", "dep:mime_guess"]

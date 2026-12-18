@@ -1,0 +1,15 @@
+{
+  "name": "@lumo/client-runtime",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./feishu": "./src/feishu.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@lumo/contracts": "workspace:*"
+  }
+}

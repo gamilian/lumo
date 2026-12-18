@@ -1,0 +1,22 @@
+[package]
+name = "lumo-store"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+anyhow.workspace = true
+rusqlite = { version = "0.40", features = ["bundled"] }
+tokio.workspace = true
+uuid.workspace = true
+sha2 = "0.10"
+rustix = { version = "1", features = ["process"] }
+thiserror.workspace = true
+lumo-domain.workspace = true
+lumo-ports.workspace = true
+serde_json.workspace = true
+serde.workspace = true
+
+[dev-dependencies]
+tempfile = "3"

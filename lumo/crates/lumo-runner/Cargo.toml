@@ -1,0 +1,25 @@
+[package]
+name = "lumo-runner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lumo-domain.workspace = true
+lumo-ports.workspace = true
+tokio = { workspace=true, features=["process","time","io-util","rt","macros"] }
+serde_json.workspace = true
+anyhow.workspace = true
+rustix = {version="1",features=["process","fs","termios"]}
+sha2="0.10"
+sha1="0.10"
+base64="0.22"
+tempfile="3"
+pty-process={version="0.5.4",features=["async"]}
+
+[dev-dependencies]
+tokio = { workspace=true, features=["test-util"] }
+
+[features]
+test-hooks=[]

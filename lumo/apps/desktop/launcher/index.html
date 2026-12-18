@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><title>Lumo · 本机服务</title>
+  <link rel="stylesheet" href="launch.css" />
+  <main>
+    <header><b>Lumo</b> 本机服务</header>
+    <h1 id="state">正在连接本机工作台…</h1>
+    <p id="detail">主机就绪后会自动打开窗口。</p>
+    <nav>
+      <a href="/open">打开工作台</a>
+      <a id="pair" hidden href="/pair">获取浏览器配对码</a>
+    </nav>
+    <p id="ticket" hidden></p>
+    <footer>
+      关闭窗口或退出桌面应用后，主机继续运行。<br />在「工作台」菜单中可以再次打开此页。
+    </footer>
+    <details id="shutdown" hidden>
+      <summary>停止试用主机</summary>
+      <p>
+        所有窗口将断开，运行中的任务将中断，等待队列会暂停。停机后重新打开工作台可启动主机。
+      </p>
+      <a class="danger" href="/stop">确认中断任务并停机</a>
+    </details>
+  </main>
+  <script src="launch.js"></script>
+</html>

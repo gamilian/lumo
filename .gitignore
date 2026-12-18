@@ -1,0 +1,6 @@
+node_modules/
+.env
+data/
+config.json
+catalog-cache.json
+.DS_Store

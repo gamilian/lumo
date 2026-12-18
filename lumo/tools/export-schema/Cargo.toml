@@ -1,0 +1,11 @@
+[package]
+name = "lumo-export-schema"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lumo-wire = { workspace = true, features = ["schemars"] }
+schemars.workspace = true
+serde_json.workspace = true

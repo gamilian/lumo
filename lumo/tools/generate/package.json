@@ -1,0 +1,9 @@
+{
+  "name": "@lumo/generate",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "ajv": "8.20.0",
+    "json-schema-to-typescript": "16.0.0"
+  }
+}

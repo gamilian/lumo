@@ -1,0 +1,19 @@
+[package]
+name = "lumo-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+desktop-probe = []
+
+[target.'cfg(target_os = "macos")'.dependencies]
+tauri = { version = "=2.11.2", default-features = false, features = ["wry", "custom-protocol"] }
+anyhow.workspace = true
+serde_json.workspace = true
+rustix = { version = "1", features = ["process","fs"] }
+lumo-wire.workspace = true
+
+[target.'cfg(target_os = "macos")'.build-dependencies]
+tauri-build = "=2.6.2"

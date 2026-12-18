@@ -1,0 +1,2 @@
+{"appId":"cli_0000000000000000","tenant":"demo","bot":"ou_bot"}
+{"schema":"2.0","header":{"app_id":"cli_0000000000000000","tenant_key":"demo","event_type":"im.message.receive_v1","event_id":"evt_link"},"event":{"sender":{"sender_type":"user","sender_id":{"open_id":"ou_li"},"tenant_key":"demo"},"message":{"message_id":"om_link","chat_id":"oc_dm","chat_type":"p2p","message_type":"text","create_time":"1750000000000","content":"{\"text\":\"/link\"}"}}}

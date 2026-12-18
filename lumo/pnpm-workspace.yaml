@@ -1,0 +1,8 @@
+packages:
+  - apps/web
+  - apps/feishu
+  - packages/contracts
+  - packages/client-runtime
+  - tools/generate
+allowBuilds:
+  protobufjs: false

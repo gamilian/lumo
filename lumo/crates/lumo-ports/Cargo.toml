@@ -1,0 +1,10 @@
+[package]
+name = "lumo-ports"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lumo-domain.workspace = true
+tokio.workspace = true

@@ -1,0 +1,7289 @@
+{
+  "Ack": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "cursor": {
+        "type": "string"
+      },
+      "part": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "cursor",
+      "part"
+    ],
+    "title": "Ack",
+    "type": "object"
+  },
+  "AddProject": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "epoch": {
+        "type": "string"
+      },
+      "expectedVersion": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "serverId",
+      "epoch",
+      "expectedVersion",
+      "path"
+    ],
+    "title": "AddProject",
+    "type": "object"
+  },
+  "AgentList": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AgentProfile": {
+        "additionalProperties": false,
+        "properties": {
+          "driver": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "models": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "driver",
+          "models"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/definitions/AgentProfile"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "items"
+    ],
+    "title": "AgentList",
+    "type": "object"
+  },
+  "AttachTerminal": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "csrf": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "reset": {
+        "type": "boolean"
+      },
+      "sequence": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "takeover": {
+        "type": "boolean"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "id",
+      "threadId",
+      "csrf",
+      "sequence",
+      "takeover",
+      "reset"
+    ],
+    "title": "AttachTerminal",
+    "type": "object"
+  },
+  "AttachmentPreview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AttachmentMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "mime": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "skill": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SkillRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mime",
+          "size"
+        ],
+        "type": "object"
+      },
+      "DiffRange": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "old": {
+            "type": "boolean"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "staged": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "head",
+          "staged",
+          "old",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "ProjectFile": {
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AttachmentMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DiffRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest": {
+            "type": "string"
+          },
+          "original": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "original",
+          "version",
+          "digest"
+        ],
+        "type": "object"
+      },
+      "SkillRef": {
+        "additionalProperties": false,
+        "properties": {
+          "instance": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "selection",
+          "key",
+          "instance",
+          "source",
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "file": {
+        "$ref": "#/definitions/ProjectFile"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "threadId",
+      "file"
+    ],
+    "title": "AttachmentPreview",
+    "type": "object"
+  },
+  "Board": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AttachmentMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "mime": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "skill": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SkillRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mime",
+          "size"
+        ],
+        "type": "object"
+      },
+      "CommandEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "cwd": {
+            "type": "string"
+          },
+          "durationMs": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exitCode": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "tool": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tool",
+          "command",
+          "cwd",
+          "status",
+          "exitCode",
+          "durationMs"
+        ],
+        "type": "object"
+      },
+      "CompactView": {
+        "additionalProperties": false,
+        "properties": {
+          "before": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "estimatedAfter": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "state",
+          "before",
+          "estimatedAfter"
+        ],
+        "type": "object"
+      },
+      "ContextView": {
+        "additionalProperties": false,
+        "properties": {
+          "events": {
+            "items": {
+              "$ref": "#/definitions/CompactView"
+            },
+            "type": "array"
+          },
+          "manual": {
+            "type": "boolean"
+          },
+          "scheduled": {
+            "type": "boolean"
+          },
+          "used": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "window": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "used",
+          "window",
+          "manual",
+          "scheduled",
+          "events"
+        ],
+        "type": "object"
+      },
+      "DecisionChoice": {
+        "enum": [
+          "allowed",
+          "denied",
+          "answered",
+          "unrecorded"
+        ],
+        "type": "string"
+      },
+      "DecisionDelivery": {
+        "enum": [
+          "decided",
+          "claimed",
+          "sending",
+          "unconfirmed",
+          "resolved",
+          "expired",
+          "closed"
+        ],
+        "type": "string"
+      },
+      "DecisionEvidence": {
+        "additionalProperties": false,
+        "properties": {
+          "decision": {
+            "$ref": "#/definitions/DecisionChoice"
+          },
+          "delivery": {
+            "$ref": "#/definitions/DecisionDelivery"
+          },
+          "key": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "decision",
+          "delivery"
+        ],
+        "type": "object"
+      },
+      "DiffRange": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "old": {
+            "type": "boolean"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "staged": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "head",
+          "previous",
+          "staged",
+          "old",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "ForkView": {
+        "additionalProperties": false,
+        "properties": {
+          "anchor": {
+            "type": "string"
+          },
+          "captured": {
+            "type": "string"
+          },
+          "historyVersion": {
+            "type": "string"
+          },
+          "imports": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ImportCounts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "included": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "omitted": {
+            "type": "string"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "side": {
+            "type": "boolean"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "anchor",
+          "side",
+          "historyVersion",
+          "captured",
+          "partial",
+          "included",
+          "omitted"
+        ],
+        "type": "object"
+      },
+      "GoalView": {
+        "additionalProperties": false,
+        "properties": {
+          "objective": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "objective"
+        ],
+        "type": "object"
+      },
+      "HandoffGrant": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "type": "boolean"
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          },
+          "supervised": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "instance",
+          "model",
+          "supervised",
+          "fingerprint",
+          "current"
+        ],
+        "type": "object"
+      },
+      "HandoffView": {
+        "additionalProperties": false,
+        "properties": {
+          "delivered": {
+            "type": "boolean"
+          },
+          "from": {
+            "type": "string"
+          },
+          "imports": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ImportCounts"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "included": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "omitted": {
+            "type": "string"
+          },
+          "resume": {
+            "type": "boolean"
+          },
+          "to": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "included",
+          "omitted",
+          "resume",
+          "delivered"
+        ],
+        "type": "object"
+      },
+      "HistoryView": {
+        "additionalProperties": false,
+        "properties": {
+          "needsSession": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "needsSession"
+        ],
+        "type": "object"
+      },
+      "ImportCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "included": {
+            "type": "string"
+          },
+          "omitted": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "included",
+          "omitted"
+        ],
+        "type": "object"
+      },
+      "ImportedHistory": {
+        "additionalProperties": false,
+        "properties": {
+          "directory": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/definitions/NativeMessage"
+            },
+            "type": "array"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "resumable": {
+            "type": "boolean"
+          },
+          "session": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instance",
+          "session",
+          "directory",
+          "title",
+          "timestamp",
+          "messages",
+          "missing",
+          "resumable"
+        ],
+        "type": "object"
+      },
+      "LibraryView": {
+        "additionalProperties": false,
+        "properties": {
+          "archived": {
+            "type": "boolean"
+          },
+          "pinned": {
+            "type": "boolean"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "pinned",
+          "archived",
+          "revision"
+        ],
+        "type": "object"
+      },
+      "NativeMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "type": "object"
+      },
+      "NetChange": {
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "status"
+        ],
+        "type": "object"
+      },
+      "ProjectFile": {
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AttachmentMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DiffRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest": {
+            "type": "string"
+          },
+          "original": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "original",
+          "version",
+          "digest"
+        ],
+        "type": "object"
+      },
+      "QuestionView": {
+        "additionalProperties": false,
+        "properties": {
+          "custom": {
+            "type": "boolean"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "options",
+          "custom"
+        ],
+        "type": "object"
+      },
+      "QueueItem": {
+        "additionalProperties": false,
+        "properties": {
+          "files": {
+            "items": {
+              "$ref": "#/definitions/ProjectFile"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "frozen": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "objective": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "prompt",
+          "frozen"
+        ],
+        "type": "object"
+      },
+      "QueueView": {
+        "additionalProperties": false,
+        "properties": {
+          "drafts": {
+            "items": {
+              "$ref": "#/definitions/QueueItem"
+            },
+            "type": "array"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/definitions/QueueItem"
+            },
+            "type": "array"
+          },
+          "paused": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pending": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/QueueItem"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "paused",
+          "items",
+          "pending",
+          "drafts"
+        ],
+        "type": "object"
+      },
+      "RepositoryView": {
+        "additionalProperties": false,
+        "properties": {
+          "base": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "branch": {
+            "type": "string"
+          },
+          "checkedOut": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "comparison": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "failure": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "localCommit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "localOrigin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "omitted": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "origin": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "ready": {
+            "type": "boolean"
+          },
+          "removedHead": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "setup": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SetupView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "setup",
+          "path",
+          "branch",
+          "base",
+          "origin",
+          "comparison",
+          "omitted",
+          "failure",
+          "localCommit",
+          "localOrigin",
+          "ready"
+        ],
+        "type": "object"
+      },
+      "RequestView": {
+        "additionalProperties": false,
+        "properties": {
+          "detail": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/definitions/QuestionView"
+            },
+            "type": "array"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "title",
+          "detail",
+          "questions"
+        ],
+        "type": "object"
+      },
+      "RoundPoint": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dirty": {
+            "type": "boolean"
+          },
+          "head": {
+            "type": "string"
+          },
+          "index": {
+            "type": "string"
+          },
+          "tree": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "branch",
+          "head",
+          "index",
+          "dirty",
+          "tree"
+        ],
+        "type": "object"
+      },
+      "RoundView": {
+        "additionalProperties": false,
+        "properties": {
+          "after": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/RoundPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "before": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/RoundPoint"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "commits": {
+            "items": {
+              "type": "string"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "net": {
+            "items": {
+              "$ref": "#/definitions/NetChange"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "netCount": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repository": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "repository",
+          "before",
+          "after",
+          "commits",
+          "net",
+          "netCount"
+        ],
+        "type": "object"
+      },
+      "RunPhase": {
+        "enum": [
+          "preparing",
+          "prepared",
+          "claimed",
+          "marked",
+          "running",
+          "stopping",
+          "stopped",
+          "completed",
+          "failed",
+          "interrupted",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "RunView": {
+        "additionalProperties": false,
+        "properties": {
+          "commands": {
+            "items": {
+              "$ref": "#/definitions/CommandEvidence"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "context": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ContextView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "decisions": {
+            "items": {
+              "$ref": "#/definitions/DecisionEvidence"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "files": {
+            "items": {
+              "$ref": "#/definitions/ProjectFile"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "handoff": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/HandoffView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "nativeThread": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nativeTurn": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "objective": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output": {
+            "type": "string"
+          },
+          "phase": {
+            "$ref": "#/definitions/RunPhase"
+          },
+          "preparationInput": {
+            "type": "boolean"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "queued": {
+            "type": "boolean"
+          },
+          "repairOnly": {
+            "type": "boolean"
+          },
+          "requests": {
+            "items": {
+              "$ref": "#/definitions/RequestView"
+            },
+            "type": "array"
+          },
+          "resumable": {
+            "type": "boolean"
+          },
+          "retryable": {
+            "type": "boolean"
+          },
+          "rewindable": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "rounds": {
+            "items": {
+              "$ref": "#/definitions/RoundView"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "setupAction": {
+            "type": "boolean"
+          },
+          "setupBusy": {
+            "type": "boolean"
+          },
+          "steerable": {
+            "type": "boolean"
+          },
+          "steers": {
+            "items": {
+              "$ref": "#/definitions/SteerView"
+            },
+            "type": "array"
+          },
+          "target": {
+            "type": "string"
+          },
+          "terminal": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/RunPhase"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "tools": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "usage": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/UsageView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "phase",
+          "resumable",
+          "setupBusy",
+          "setupAction",
+          "repairOnly",
+          "preparationInput",
+          "retryable",
+          "steerable",
+          "terminal",
+          "steers",
+          "queued",
+          "target",
+          "prompt",
+          "output",
+          "tools",
+          "requests",
+          "nativeThread",
+          "nativeTurn"
+        ],
+        "type": "object"
+      },
+      "SettlementView": {
+        "additionalProperties": false,
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          },
+          "lastActivity": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "string"
+          },
+          "settledAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "revision",
+          "lastActivity",
+          "settledAt",
+          "blocked"
+        ],
+        "type": "object"
+      },
+      "SetupView": {
+        "additionalProperties": false,
+        "properties": {
+          "actionable": {
+            "type": "boolean"
+          },
+          "copied": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "token": {
+            "type": "string"
+          },
+          "total": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "token",
+          "state",
+          "copied",
+          "total",
+          "message",
+          "actionable"
+        ],
+        "type": "object"
+      },
+      "SkillRef": {
+        "additionalProperties": false,
+        "properties": {
+          "instance": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "selection",
+          "key",
+          "instance",
+          "source",
+          "name"
+        ],
+        "type": "object"
+      },
+      "SteerView": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "prompt",
+          "status"
+        ],
+        "type": "object"
+      },
+      "ThreadView": {
+        "additionalProperties": false,
+        "properties": {
+          "boundary": {
+            "type": "string"
+          },
+          "canCompact": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "confirmed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "fork": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ForkView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "goal": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/GoalView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "grants": {
+            "items": {
+              "$ref": "#/definitions/HandoffGrant"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "history": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/HistoryView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "imported": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/ImportedHistory"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "instance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "library": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/LibraryView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "liveScope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "queue": {
+            "$ref": "#/definitions/QueueView"
+          },
+          "recipient": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "replayScope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "repositories": {
+            "items": {
+              "$ref": "#/definitions/RepositoryView"
+            },
+            "type": "array"
+          },
+          "requestedBase": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/definitions/RunView"
+            },
+            "type": "array"
+          },
+          "settlement": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SettlementView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sharedFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "supervised": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          },
+          "workspace": {
+            "type": "string"
+          },
+          "workspaceRestricted": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "project",
+          "workspace",
+          "workspaceRestricted",
+          "sharedFrom",
+          "requestedBase",
+          "repositories",
+          "version",
+          "boundary",
+          "runs",
+          "model",
+          "supervised",
+          "queue"
+        ],
+        "type": "object"
+      },
+      "UsageView": {
+        "additionalProperties": false,
+        "properties": {
+          "input": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "output": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "window": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "total",
+          "last",
+          "input",
+          "output",
+          "window"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "cursor": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threads": {
+        "items": {
+          "$ref": "#/definitions/ThreadView"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "cursor",
+      "threads"
+    ],
+    "title": "Board",
+    "type": "object"
+  },
+  "CleanupReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "branch": {
+        "type": "string"
+      },
+      "detail": {
+        "type": "string"
+      },
+      "head": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "threadId",
+      "repository",
+      "path",
+      "branch",
+      "head",
+      "state",
+      "detail"
+    ],
+    "title": "CleanupReceipt",
+    "type": "object"
+  },
+  "CloseRequest": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId"
+    ],
+    "title": "CloseRequest",
+    "type": "object"
+  },
+  "CommitPreview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "branch": {
+        "type": "string"
+      },
+      "confirmation": {
+        "type": "string"
+      },
+      "message": {
+        "type": "string"
+      },
+      "parent": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "sign": {
+        "type": "boolean"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "tree": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId",
+      "repository",
+      "version",
+      "branch",
+      "parent",
+      "tree",
+      "message",
+      "sign",
+      "confirmation"
+    ],
+    "title": "CommitPreview",
+    "type": "object"
+  },
+  "CommitReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CommitPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "sign": {
+            "type": "boolean"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "tree": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "repository",
+          "version",
+          "branch",
+          "parent",
+          "tree",
+          "message",
+          "sign",
+          "confirmation"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "candidate": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "detail": {
+        "type": "string"
+      },
+      "oid": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "plan": {
+        "$ref": "#/definitions/CommitPreview"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "plan",
+      "state",
+      "candidate",
+      "oid",
+      "detail"
+    ],
+    "title": "CommitReceipt",
+    "type": "object"
+  },
+  "ConfirmCleanup": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "branch": {
+        "type": "string"
+      },
+      "confirmation": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "head": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "threadId",
+      "repository",
+      "path",
+      "branch",
+      "head",
+      "confirmation"
+    ],
+    "title": "ConfirmCleanup",
+    "type": "object"
+  },
+  "ConfirmCommit": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CommitPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "sign": {
+            "type": "boolean"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "tree": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "repository",
+          "version",
+          "branch",
+          "parent",
+          "tree",
+          "message",
+          "sign",
+          "confirmation"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "plan": {
+        "$ref": "#/definitions/CommitPreview"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "plan"
+    ],
+    "title": "ConfirmCommit",
+    "type": "object"
+  },
+  "ConfirmPush": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "PushPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "identity": {
+            "type": "string"
+          },
+          "remote": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "repository",
+          "branch",
+          "head",
+          "remote",
+          "endpoint",
+          "identity",
+          "confirmation"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "plan": {
+        "$ref": "#/definitions/PushPreview"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "plan"
+    ],
+    "title": "ConfirmPush",
+    "type": "object"
+  },
+  "ConnectionControl": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "appId": {
+        "type": "string"
+      },
+      "bootId": {
+        "type": "string"
+      },
+      "bot": {
+        "type": "string"
+      },
+      "confirmed": {
+        "type": "boolean"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "operation": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "tenant": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "version",
+      "operation",
+      "appId",
+      "tenant",
+      "bot",
+      "confirmed"
+    ],
+    "title": "ConnectionControl",
+    "type": "object"
+  },
+  "DefaultsList": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CodexDefaults": {
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "preferQueue": {
+            "type": "boolean"
+          },
+          "project": {
+            "type": "string"
+          },
+          "supervised": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "version",
+          "model",
+          "supervised",
+          "preferQueue"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "entries": {
+        "items": {
+          "$ref": "#/definitions/CodexDefaults"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "entries"
+    ],
+    "title": "DefaultsList",
+    "type": "object"
+  },
+  "Directories": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "entries": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "parent": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "path": {
+        "type": "string"
+      },
+      "truncated": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "path",
+      "parent",
+      "entries",
+      "truncated"
+    ],
+    "title": "Directories",
+    "type": "object"
+  },
+  "FeishuConnection": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ObservedText": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "chat": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string"
+          },
+          "group": {
+            "type": "boolean"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "received": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "topic": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "messageId",
+          "actor",
+          "chat",
+          "group",
+          "topic",
+          "text",
+          "created",
+          "received"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "appId": {
+        "type": "string"
+      },
+      "bootId": {
+        "type": "string"
+      },
+      "bot": {
+        "type": "string"
+      },
+      "conflicts": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "duplicates": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "ignored": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "issue": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "recent": {
+        "items": {
+          "$ref": "#/definitions/ObservedText"
+        },
+        "type": "array"
+      },
+      "retries": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "tenant": {
+        "type": "string"
+      },
+      "total": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "version",
+      "appId",
+      "tenant",
+      "bot",
+      "state",
+      "issue",
+      "retries",
+      "duplicates",
+      "conflicts",
+      "ignored",
+      "total",
+      "recent"
+    ],
+    "title": "FeishuConnection",
+    "type": "object"
+  },
+  "FilePage": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "FileDifference": {
+        "additionalProperties": false,
+        "properties": {
+          "current": {
+            "type": "string"
+          },
+          "line": {
+            "type": "string"
+          },
+          "original": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "line",
+          "original",
+          "current"
+        ],
+        "type": "object"
+      },
+      "FileEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "directory",
+          "available",
+          "version"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bytes": {
+        "type": "string"
+      },
+      "difference": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/FileDifference"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "digest": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "directory": {
+        "type": "boolean"
+      },
+      "entries": {
+        "items": {
+          "$ref": "#/definitions/FileEntry"
+        },
+        "type": "array"
+      },
+      "longLine": {
+        "type": "boolean"
+      },
+      "next": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "omitted": {
+        "type": "boolean"
+      },
+      "text": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "difference",
+      "digest",
+      "version",
+      "directory",
+      "entries",
+      "omitted",
+      "text",
+      "bytes",
+      "next",
+      "longLine"
+    ],
+    "title": "FilePage",
+    "type": "object"
+  },
+  "ForkPreview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ImportCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "included": {
+            "type": "string"
+          },
+          "omitted": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "included",
+          "omitted"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "anchor": {
+        "type": "string"
+      },
+      "captured": {
+        "type": "string"
+      },
+      "history": {
+        "type": "string"
+      },
+      "imports": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/ImportCounts"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "included": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "omitted": {
+        "type": "string"
+      },
+      "partial": {
+        "type": "boolean"
+      },
+      "preview": {
+        "type": "string"
+      },
+      "side": {
+        "type": "boolean"
+      },
+      "source": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "preview",
+      "history",
+      "source",
+      "anchor",
+      "side",
+      "partial",
+      "captured",
+      "included",
+      "omitted"
+    ],
+    "title": "ForkPreview",
+    "type": "object"
+  },
+  "GitChanges": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ChangedLines": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "type": "string"
+          },
+          "old": {
+            "type": "boolean"
+          },
+          "row": {
+            "type": "string"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "row",
+          "old",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "GitEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "layer": {
+            "$ref": "#/definitions/GitLayer"
+          },
+          "path": {
+            "type": "string"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "submodule": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "key",
+          "layer",
+          "path",
+          "previous",
+          "status",
+          "submodule"
+        ],
+        "type": "object"
+      },
+      "GitLayer": {
+        "enum": [
+          "index",
+          "worktree",
+          "untracked",
+          "conflict",
+          "committed"
+        ],
+        "type": "string"
+      },
+      "PatchPage": {
+        "additionalProperties": false,
+        "properties": {
+          "bytes": {
+            "type": "string"
+          },
+          "firstRow": {
+            "type": "string"
+          },
+          "lastRow": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "string"
+          },
+          "totalRows": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page",
+          "pages",
+          "firstRow",
+          "lastRow",
+          "totalRows",
+          "bytes"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "branch": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "digest": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "entries": {
+        "items": {
+          "$ref": "#/definitions/GitEntry"
+        },
+        "type": "array"
+      },
+      "head": {
+        "type": "string"
+      },
+      "limited": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "lines": {
+        "items": {
+          "$ref": "#/definitions/ChangedLines"
+        },
+        "type": "array"
+      },
+      "patch": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "version": {
+        "type": "string"
+      },
+      "window": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/PatchPage"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "lines",
+      "digest",
+      "branch",
+      "head",
+      "version",
+      "entries",
+      "patch",
+      "limited"
+    ],
+    "title": "GitChanges",
+    "type": "object"
+  },
+  "HandoffPreview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ImportCounts": {
+        "additionalProperties": false,
+        "properties": {
+          "included": {
+            "type": "string"
+          },
+          "omitted": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "included",
+          "omitted"
+        ],
+        "type": "object"
+      },
+      "RecipientView": {
+        "additionalProperties": false,
+        "properties": {
+          "boot": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "fingerprint": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "fingerprint",
+          "label",
+          "boot"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "authorized": {
+        "type": "boolean"
+      },
+      "history": {
+        "type": "string"
+      },
+      "imports": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/ImportCounts"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "included": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "objective": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "omitted": {
+        "type": "string"
+      },
+      "preview": {
+        "type": "string"
+      },
+      "recipient": {
+        "$ref": "#/definitions/RecipientView"
+      },
+      "resume": {
+        "type": "boolean"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId",
+      "preview",
+      "recipient",
+      "history",
+      "included",
+      "omitted",
+      "authorized",
+      "resume"
+    ],
+    "title": "HandoffPreview",
+    "type": "object"
+  },
+  "Hello": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "capabilities": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "csrf": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "protocol": {
+        "format": "uint16",
+        "maximum": 65535,
+        "minimum": 0,
+        "type": "integer"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "protocol",
+      "serverId",
+      "epoch",
+      "bootId",
+      "csrf",
+      "capabilities"
+    ],
+    "title": "Hello",
+    "type": "object"
+  },
+  "LastCommit": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CommitPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "parent": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "sign": {
+            "type": "boolean"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "tree": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "repository",
+          "version",
+          "branch",
+          "parent",
+          "tree",
+          "message",
+          "sign",
+          "confirmation"
+        ],
+        "type": "object"
+      },
+      "CommitReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "candidate": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "oid": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "plan": {
+            "$ref": "#/definitions/CommitPreview"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "plan",
+          "state",
+          "candidate",
+          "oid",
+          "detail"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "record": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CommitReceipt"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "record"
+    ],
+    "title": "LastCommit",
+    "type": "object"
+  },
+  "LastPush": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "PushPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "identity": {
+            "type": "string"
+          },
+          "remote": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "repository",
+          "branch",
+          "head",
+          "remote",
+          "endpoint",
+          "identity",
+          "confirmation"
+        ],
+        "type": "object"
+      },
+      "PushReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "plan": {
+            "$ref": "#/definitions/PushPreview"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "plan",
+          "state",
+          "code",
+          "detail"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "record": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/PushReceipt"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "record"
+    ],
+    "title": "LastPush",
+    "type": "object"
+  },
+  "LastStage": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "StageReceipt": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "detail": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "requestId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "unstage": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "requestId",
+          "threadId",
+          "repository",
+          "version",
+          "branch",
+          "head",
+          "key",
+          "unstage",
+          "path",
+          "state",
+          "detail"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "record": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/StageReceipt"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "record"
+    ],
+    "title": "LastStage",
+    "type": "object"
+  },
+  "LastTerminal": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TerminalView": {
+        "additionalProperties": false,
+        "properties": {
+          "bootId": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "bootId",
+          "threadId",
+          "repository",
+          "path",
+          "state"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "record": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/TerminalView"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "record"
+    ],
+    "title": "LastTerminal",
+    "type": "object"
+  },
+  "LiveInbox": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ReplayItem": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "appId": {
+            "type": "string"
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "boundary": {
+            "type": "string"
+          },
+          "card": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "chat": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string"
+          },
+          "group": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "paused": {
+            "type": "boolean"
+          },
+          "queueVersion": {
+            "type": "string"
+          },
+          "reply": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "revoked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string"
+          },
+          "tenant": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topic": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "appId",
+          "tenant",
+          "messageId",
+          "chat",
+          "actor",
+          "group",
+          "topic",
+          "created",
+          "text",
+          "threadId",
+          "version",
+          "boundary",
+          "queueVersion",
+          "paused",
+          "blocked"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "active": {
+        "type": "boolean"
+      },
+      "bootId": {
+        "type": "string"
+      },
+      "connectionVersion": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/definitions/ReplayItem"
+        },
+        "type": "array"
+      },
+      "pending": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "connectionVersion",
+      "active",
+      "pending",
+      "items"
+    ],
+    "title": "LiveInbox",
+    "type": "object"
+  },
+  "ModelList": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "DiscoveredModel": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "thinking": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "thinking"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "instance": {
+        "type": "string"
+      },
+      "models": {
+        "items": {
+          "$ref": "#/definitions/DiscoveredModel"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "instance",
+      "models"
+    ],
+    "title": "ModelList",
+    "type": "object"
+  },
+  "ModelQuery": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "instance"
+    ],
+    "title": "ModelQuery",
+    "type": "object"
+  },
+  "NativeList": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "NativeEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "directory": {
+            "type": "string"
+          },
+          "instance": {
+            "type": "string"
+          },
+          "messages": {
+            "items": {
+              "$ref": "#/definitions/NativeMessage"
+            },
+            "type": "array"
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "preview": {
+            "type": "string"
+          },
+          "resumable": {
+            "type": "boolean"
+          },
+          "session": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "instance",
+          "session",
+          "directory",
+          "title",
+          "timestamp",
+          "messages",
+          "missing",
+          "resumable",
+          "preview",
+          "threadId"
+        ],
+        "type": "object"
+      },
+      "NativeMessage": {
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "role",
+          "text"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "items": {
+        "items": {
+          "$ref": "#/definitions/NativeEntry"
+        },
+        "type": "array"
+      },
+      "warnings": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "items",
+      "warnings"
+    ],
+    "title": "NativeList",
+    "type": "object"
+  },
+  "NativeQuery": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "instance": {
+        "type": "string"
+      },
+      "project": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "instance",
+      "project"
+    ],
+    "title": "NativeQuery",
+    "type": "object"
+  },
+  "Pair": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "code": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "code"
+    ],
+    "title": "Pair",
+    "type": "object"
+  },
+  "PreviewCommit": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "message": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "threadId",
+      "repository",
+      "version",
+      "message"
+    ],
+    "title": "PreviewCommit",
+    "type": "object"
+  },
+  "PreviewPush": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "remote": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "threadId",
+      "repository",
+      "remote"
+    ],
+    "title": "PreviewPush",
+    "type": "object"
+  },
+  "Problem": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "message": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "code",
+      "message"
+    ],
+    "title": "Problem",
+    "type": "object"
+  },
+  "ProjectFile": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AttachmentMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "mime": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "skill": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SkillRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mime",
+          "size"
+        ],
+        "type": "object"
+      },
+      "DiffRange": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "old": {
+            "type": "boolean"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "staged": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "head",
+          "previous",
+          "staged",
+          "old",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "SkillRef": {
+        "additionalProperties": false,
+        "properties": {
+          "instance": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "selection",
+          "key",
+          "instance",
+          "source",
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "attachment": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/AttachmentMeta"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "diff": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/DiffRange"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "digest": {
+        "type": "string"
+      },
+      "original": {
+        "type": "boolean"
+      },
+      "path": {
+        "type": "string"
+      },
+      "repository": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "path",
+      "original",
+      "version",
+      "digest"
+    ],
+    "title": "ProjectFile",
+    "type": "object"
+  },
+  "PushPreview": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "branch": {
+        "type": "string"
+      },
+      "confirmation": {
+        "type": "string"
+      },
+      "endpoint": {
+        "type": "string"
+      },
+      "head": {
+        "type": "string"
+      },
+      "identity": {
+        "type": "string"
+      },
+      "remote": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "threadId",
+      "repository",
+      "branch",
+      "head",
+      "remote",
+      "endpoint",
+      "identity",
+      "confirmation"
+    ],
+    "title": "PushPreview",
+    "type": "object"
+  },
+  "PushReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "PushPreview": {
+        "additionalProperties": false,
+        "properties": {
+          "branch": {
+            "type": "string"
+          },
+          "confirmation": {
+            "type": "string"
+          },
+          "endpoint": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "identity": {
+            "type": "string"
+          },
+          "remote": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "repository",
+          "branch",
+          "head",
+          "remote",
+          "endpoint",
+          "identity",
+          "confirmation"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "code": {
+        "type": "string"
+      },
+      "detail": {
+        "type": "string"
+      },
+      "plan": {
+        "$ref": "#/definitions/PushPreview"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "plan",
+      "state",
+      "code",
+      "detail"
+    ],
+    "title": "PushReceipt",
+    "type": "object"
+  },
+  "ReadChanges": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "PatchSelection": {
+        "additionalProperties": false,
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "window": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/PatchWindow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "version",
+          "key"
+        ],
+        "type": "object"
+      },
+      "PatchWindow": {
+        "additionalProperties": false,
+        "properties": {
+          "digest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "page": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "page"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "runId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "selection": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/PatchSelection"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "threadId",
+      "repository"
+    ],
+    "title": "ReadChanges",
+    "type": "object"
+  },
+  "ReadFiles": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AttachmentMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "mime": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "skill": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SkillRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mime",
+          "size"
+        ],
+        "type": "object"
+      },
+      "DiffRange": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "old": {
+            "type": "boolean"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "staged": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "head",
+          "staged",
+          "old",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "ProjectFile": {
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AttachmentMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DiffRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest": {
+            "type": "string"
+          },
+          "original": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "original",
+          "version",
+          "digest"
+        ],
+        "type": "object"
+      },
+      "SkillRef": {
+        "additionalProperties": false,
+        "properties": {
+          "instance": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "selection",
+          "key",
+          "instance",
+          "source",
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "compare": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/ProjectFile"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "offset": {
+        "type": "string"
+      },
+      "original": {
+        "type": "boolean"
+      },
+      "path": {
+        "type": "string"
+      },
+      "repository": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "version": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "threadId",
+      "original",
+      "path",
+      "offset"
+    ],
+    "title": "ReadFiles",
+    "type": "object"
+  },
+  "Receipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "path": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "version",
+      "path"
+    ],
+    "title": "Receipt",
+    "type": "object"
+  },
+  "RecipientView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "boot": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "fingerprint": {
+        "type": "string"
+      },
+      "label": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "fingerprint",
+      "label",
+      "boot"
+    ],
+    "title": "RecipientView",
+    "type": "object"
+  },
+  "ReplayInbox": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ReplayItem": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "appId": {
+            "type": "string"
+          },
+          "blocked": {
+            "type": "boolean"
+          },
+          "boundary": {
+            "type": "string"
+          },
+          "card": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "chat": {
+            "type": "string"
+          },
+          "created": {
+            "type": "string"
+          },
+          "group": {
+            "type": "boolean"
+          },
+          "id": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "paused": {
+            "type": "boolean"
+          },
+          "queueVersion": {
+            "type": "string"
+          },
+          "reply": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "revoked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string"
+          },
+          "tenant": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "topic": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "scope",
+          "appId",
+          "tenant",
+          "messageId",
+          "chat",
+          "actor",
+          "group",
+          "topic",
+          "created",
+          "text",
+          "threadId",
+          "version",
+          "boundary",
+          "queueVersion",
+          "paused",
+          "blocked"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "batch": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "bootId": {
+        "type": "string"
+      },
+      "conflicts": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "duplicates": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "ignored": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/definitions/ReplayItem"
+        },
+        "type": "array"
+      },
+      "pending": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "stored": {
+        "format": "uint32",
+        "minimum": 0,
+        "type": "integer"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "state",
+      "pending",
+      "stored",
+      "duplicates",
+      "ignored",
+      "conflicts",
+      "items"
+    ],
+    "title": "ReplayInbox",
+    "type": "object"
+  },
+  "ReplayLinkReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "operation": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "version",
+      "scope",
+      "operation"
+    ],
+    "title": "ReplayLinkReceipt",
+    "type": "object"
+  },
+  "ReplayLinks": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ReplayDirect": {
+        "additionalProperties": false,
+        "properties": {
+          "actor": {
+            "type": "string"
+          },
+          "appId": {
+            "type": "string"
+          },
+          "binding": {
+            "type": "string"
+          },
+          "chat": {
+            "type": "string"
+          },
+          "expires": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": "string"
+          },
+          "selected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sessions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "tenant": {
+            "type": "string"
+          },
+          "ticket": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "scope",
+          "appId",
+          "tenant",
+          "chat",
+          "actor",
+          "binding",
+          "selected",
+          "sessions",
+          "ticket",
+          "expires"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "active": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "bootId": {
+        "type": "string"
+      },
+      "chats": {
+        "items": {
+          "$ref": "#/definitions/ReplayDirect"
+        },
+        "type": "array"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "version",
+      "active",
+      "chats"
+    ],
+    "title": "ReplayLinks",
+    "type": "object"
+  },
+  "ReplayReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "enqueued": {
+        "type": "boolean"
+      },
+      "id": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "requestId",
+      "id",
+      "threadId",
+      "enqueued"
+    ],
+    "title": "ReplayReceipt",
+    "type": "object"
+  },
+  "ReplayStarted": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "batch": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "batch"
+    ],
+    "title": "ReplayStarted",
+    "type": "object"
+  },
+  "ReplyReports": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "ReplyReport": {
+        "additionalProperties": false,
+        "properties": {
+          "chat": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string"
+          },
+          "messageId": {
+            "type": "string"
+          },
+          "remote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "runId": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "topic": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "messageId",
+          "chat",
+          "topic",
+          "threadId",
+          "runId",
+          "state",
+          "remote"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "items": {
+        "items": {
+          "$ref": "#/definitions/ReplyReport"
+        },
+        "type": "array"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "version",
+      "items"
+    ],
+    "title": "ReplyReports",
+    "type": "object"
+  },
+  "RepositoryList": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "paths": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "paths"
+    ],
+    "title": "RepositoryList",
+    "type": "object"
+  },
+  "RequestStatus": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "closed": {
+        "type": "boolean"
+      },
+      "requestId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "closed"
+    ],
+    "title": "RequestStatus",
+    "type": "object"
+  },
+  "RestartReplay": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "batch": {
+        "type": "string"
+      },
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "batch"
+    ],
+    "title": "RestartReplay",
+    "type": "object"
+  },
+  "ReviewReplay": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "boundary": {
+        "type": "string"
+      },
+      "connectionVersion": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "decision": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "queueVersion": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "id",
+      "version",
+      "boundary",
+      "queueVersion",
+      "decision"
+    ],
+    "title": "ReviewReplay",
+    "type": "object"
+  },
+  "SaveDefaults": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "CodexDefaults": {
+        "additionalProperties": false,
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "preferQueue": {
+            "type": "boolean"
+          },
+          "project": {
+            "type": "string"
+          },
+          "supervised": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "project",
+          "version",
+          "model",
+          "supervised",
+          "preferQueue"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "config": {
+        "$ref": "#/definitions/CodexDefaults"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "config"
+    ],
+    "title": "SaveDefaults",
+    "type": "object"
+  },
+  "SaveSetup": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "SetupConfigView": {
+        "additionalProperties": false,
+        "properties": {
+          "copyFiles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "setupCommand": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "copyFiles",
+          "setupCommand"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "config": {
+        "$ref": "#/definitions/SetupConfigView"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "project": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "source": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "project",
+      "source",
+      "config"
+    ],
+    "title": "SaveSetup",
+    "type": "object"
+  },
+  "Settings": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AgentStatus": {
+        "enum": [
+          "missing",
+          "disabled",
+          "unavailable",
+          "signedOut",
+          "ready"
+        ],
+        "type": "string"
+      },
+      "CodexInstance": {
+        "additionalProperties": false,
+        "properties": {
+          "defaultModel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "models": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "version",
+          "models",
+          "defaultModel"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "codex": {
+        "$ref": "#/definitions/AgentStatus"
+      },
+      "home": {
+        "type": "string"
+      },
+      "instance": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/CodexInstance"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "platform": {
+        "type": "string"
+      },
+      "projects": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "version",
+      "projects",
+      "platform",
+      "home",
+      "codex",
+      "instance"
+    ],
+    "title": "Settings",
+    "type": "object"
+  },
+  "SetupConfigView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "copyFiles": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      },
+      "setupCommand": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "version",
+      "copyFiles",
+      "setupCommand"
+    ],
+    "title": "SetupConfigView",
+    "type": "object"
+  },
+  "SetupReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "requestId": {
+        "type": "string"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "version"
+    ],
+    "title": "SetupReceipt",
+    "type": "object"
+  },
+  "SkillCatalog": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AttachmentMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "mime": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "skill": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SkillRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mime",
+          "size"
+        ],
+        "type": "object"
+      },
+      "DiffRange": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "old": {
+            "type": "boolean"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "staged": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "head",
+          "previous",
+          "staged",
+          "old",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "ProjectFile": {
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AttachmentMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DiffRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest": {
+            "type": "string"
+          },
+          "original": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "original",
+          "version",
+          "digest"
+        ],
+        "type": "object"
+      },
+      "SkillEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "source",
+          "name",
+          "description"
+        ],
+        "type": "object"
+      },
+      "SkillRef": {
+        "additionalProperties": false,
+        "properties": {
+          "instance": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "selection",
+          "key",
+          "instance",
+          "source",
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "file": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/ProjectFile"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "items": {
+        "items": {
+          "$ref": "#/definitions/SkillEntry"
+        },
+        "type": "array"
+      },
+      "warnings": {
+        "items": {
+          "type": "string"
+        },
+        "type": "array"
+      }
+    },
+    "required": [
+      "items",
+      "warnings",
+      "file"
+    ],
+    "title": "SkillCatalog",
+    "type": "object"
+  },
+  "SkillQuery": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "key": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "threadId"
+    ],
+    "title": "SkillQuery",
+    "type": "object"
+  },
+  "SnapshotPart": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "cursor": {
+        "type": "string"
+      },
+      "data": {
+        "type": "string"
+      },
+      "last": {
+        "type": "boolean"
+      },
+      "part": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "cursor",
+      "part",
+      "last",
+      "data"
+    ],
+    "title": "SnapshotPart",
+    "type": "object"
+  },
+  "StageChange": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "branch": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "head": {
+        "type": "string"
+      },
+      "key": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "unstage": {
+        "type": "boolean"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "threadId",
+      "repository",
+      "version",
+      "branch",
+      "head",
+      "key",
+      "unstage"
+    ],
+    "title": "StageChange",
+    "type": "object"
+  },
+  "StageReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "branch": {
+        "type": "string"
+      },
+      "code": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "detail": {
+        "type": "string"
+      },
+      "head": {
+        "type": "string"
+      },
+      "key": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "repository": {
+        "type": "string"
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "state": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      },
+      "unstage": {
+        "type": "boolean"
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "threadId",
+      "repository",
+      "version",
+      "branch",
+      "head",
+      "key",
+      "unstage",
+      "path",
+      "state",
+      "detail"
+    ],
+    "title": "StageReceipt",
+    "type": "object"
+  },
+  "TaskCommand": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AttachmentMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "mime": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "skill": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SkillRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mime",
+          "size"
+        ],
+        "type": "object"
+      },
+      "DiffRange": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "old": {
+            "type": "boolean"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "staged": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "head",
+          "staged",
+          "old",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "ItemRef": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "queueVersion": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "queueVersion"
+        ],
+        "type": "object"
+      },
+      "ProjectFile": {
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AttachmentMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DiffRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest": {
+            "type": "string"
+          },
+          "original": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "original",
+          "version",
+          "digest"
+        ],
+        "type": "object"
+      },
+      "QueueOperation": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "changeModel",
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "queueVersion": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "version",
+              "queueVersion",
+              "model"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "goal",
+                "type": "string"
+              },
+              "objective": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "version"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "compact",
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "version"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "rewind",
+                "type": "string"
+              },
+              "queueVersion": {
+                "type": "string"
+              },
+              "runId": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "runId",
+              "version",
+              "queueVersion"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "authorize": {
+                "type": "boolean"
+              },
+              "boot": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "confirmFiles": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "files": {
+                "items": {
+                  "$ref": "#/definitions/ProjectFile"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "fingerprint": {
+                "type": "string"
+              },
+              "fresh": {
+                "type": "boolean"
+              },
+              "instance": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "handoff",
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "preview": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "supervised": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "model",
+              "supervised",
+              "fingerprint",
+              "preview",
+              "authorize",
+              "fresh",
+              "prompt"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "instance": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "revokeHandoff",
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "instance",
+              "version"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "field": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "organize",
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "revision",
+              "field",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "settle",
+                "type": "string"
+              },
+              "queueVersion": {
+                "type": "string"
+              },
+              "revision": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "version",
+              "queueVersion",
+              "revision"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "boot": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "fingerprint": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "confirmRecipient",
+                "type": "string"
+              },
+              "queueVersion": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "fingerprint",
+              "version",
+              "queueVersion"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "files": {
+                "items": {
+                  "$ref": "#/definitions/ProjectFile"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "enqueue",
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "prompt"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "files": {
+                "items": {
+                  "$ref": "#/definitions/ProjectFile"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "item": {
+                "$ref": "#/definitions/ItemRef"
+              },
+              "kind": {
+                "const": "edit",
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "withAttachments": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "withDiff": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "item",
+              "prompt"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "$ref": "#/definitions/ItemRef"
+              },
+              "kind": {
+                "const": "remove",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "item"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "$ref": "#/definitions/ItemRef"
+              },
+              "kind": {
+                "const": "move",
+                "type": "string"
+              },
+              "position": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "item",
+              "position"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "$ref": "#/definitions/ItemRef"
+              },
+              "kind": {
+                "const": "startOne",
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "item"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "pause",
+                "type": "string"
+              },
+              "queueVersion": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "queueVersion"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "release",
+                "type": "string"
+              },
+              "queueVersion": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "queueVersion"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "cancelPending",
+                "type": "string"
+              },
+              "queueVersion": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "id",
+              "queueVersion"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "take",
+                "type": "string"
+              },
+              "queueVersion": {
+                "type": "string"
+              },
+              "withAttachments": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "withDiff": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              },
+              "withFiles": {
+                "type": [
+                  "boolean",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "id",
+              "queueVersion"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "setup",
+                "type": "string"
+              },
+              "skip": {
+                "type": "boolean"
+              },
+              "token": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "token",
+              "version",
+              "skip"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "retryPreparation",
+                "type": "string"
+              },
+              "local": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "queueVersion": {
+                "type": "string"
+              },
+              "runId": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "runId",
+              "version",
+              "queueVersion"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "resume",
+                "type": "string"
+              },
+              "runId": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "runId",
+              "version"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "steer",
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "runId": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "runId",
+              "target",
+              "prompt"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "files": {
+                "items": {
+                  "$ref": "#/definitions/ProjectFile"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "stopAndSend",
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "run": {
+                "$ref": "#/definitions/RunRef"
+              }
+            },
+            "required": [
+              "kind",
+              "run",
+              "prompt"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "item": {
+                "$ref": "#/definitions/ItemRef"
+              },
+              "kind": {
+                "const": "stopAndStart",
+                "type": "string"
+              },
+              "run": {
+                "$ref": "#/definitions/RunRef"
+              }
+            },
+            "required": [
+              "kind",
+              "run",
+              "item"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "RunRef": {
+        "additionalProperties": false,
+        "properties": {
+          "runId": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "runId",
+          "target",
+          "version"
+        ],
+        "type": "object"
+      },
+      "SkillRef": {
+        "additionalProperties": false,
+        "properties": {
+          "instance": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "selection",
+          "key",
+          "instance",
+          "source",
+          "name"
+        ],
+        "type": "object"
+      },
+      "TaskAction": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "fillThread": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "instance": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "importHistory",
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "preview": {
+                "type": "string"
+              },
+              "project": {
+                "type": "string"
+              },
+              "session": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "project",
+              "instance",
+              "session",
+              "model",
+              "preview"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "anchor": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "fork",
+                "type": "string"
+              },
+              "preview": {
+                "type": "string"
+              },
+              "prompt": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "side": {
+                "type": "boolean"
+              },
+              "source": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "source",
+              "anchor",
+              "side",
+              "preview"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "base": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "instance": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "createGit",
+                "type": "string"
+              },
+              "model": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "project": {
+                "type": "string"
+              },
+              "repositories": {
+                "items": {
+                  "type": "string"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "share": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "supervised": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "project",
+              "supervised"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "boundary": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "control",
+                "type": "string"
+              },
+              "operation": {
+                "$ref": "#/definitions/QueueOperation"
+              },
+              "threadId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "threadId",
+              "boundary",
+              "operation"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "instance": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "createCodex",
+                "type": "string"
+              },
+              "model": {
+                "type": "string"
+              },
+              "project": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "supervised": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "kind",
+              "model",
+              "supervised"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "allow": {
+                "type": "boolean"
+              },
+              "key": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "approve",
+                "type": "string"
+              },
+              "runId": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "threadId",
+              "runId",
+              "target",
+              "key",
+              "allow"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "answers": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "key": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "answer",
+                "type": "string"
+              },
+              "runId": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "threadId",
+              "runId",
+              "target",
+              "key",
+              "answers"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "create",
+                "type": "string"
+              },
+              "project": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "kind"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "boundary": {
+                "type": "string"
+              },
+              "files": {
+                "items": {
+                  "$ref": "#/definitions/ProjectFile"
+                },
+                "type": [
+                  "array",
+                  "null"
+                ]
+              },
+              "kind": {
+                "const": "send",
+                "type": "string"
+              },
+              "prompt": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "threadId",
+              "version",
+              "boundary",
+              "prompt"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "boundary": {
+                "type": "string"
+              },
+              "kind": {
+                "const": "stop",
+                "type": "string"
+              },
+              "runId": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "threadId": {
+                "type": "string"
+              },
+              "version": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "kind",
+              "threadId",
+              "version",
+              "boundary",
+              "runId",
+              "target"
+            ],
+            "type": "object"
+          }
+        ]
+      }
+    },
+    "properties": {
+      "action": {
+        "$ref": "#/definitions/TaskAction"
+      },
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "goalVersion": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "serverId",
+      "epoch",
+      "bootId",
+      "action"
+    ],
+    "title": "TaskCommand",
+    "type": "object"
+  },
+  "TaskReceipt": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "AttachmentMeta": {
+        "additionalProperties": false,
+        "properties": {
+          "mime": {
+            "type": "string"
+          },
+          "size": {
+            "type": "string"
+          },
+          "skill": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/SkillRef"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "mime",
+          "size"
+        ],
+        "type": "object"
+      },
+      "DiffRange": {
+        "additionalProperties": false,
+        "properties": {
+          "end": {
+            "type": "string"
+          },
+          "head": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "old": {
+            "type": "boolean"
+          },
+          "previous": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "staged": {
+            "type": "boolean"
+          },
+          "start": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "head",
+          "previous",
+          "staged",
+          "old",
+          "start",
+          "end"
+        ],
+        "type": "object"
+      },
+      "DraftScope": {
+        "additionalProperties": false,
+        "properties": {
+          "goal": {
+            "type": "string"
+          },
+          "history": {
+            "type": "string"
+          },
+          "instance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "model": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "instance",
+          "model",
+          "history",
+          "goal"
+        ],
+        "type": "object"
+      },
+      "ProjectFile": {
+        "additionalProperties": false,
+        "properties": {
+          "attachment": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/AttachmentMeta"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "diff": {
+            "anyOf": [
+              {
+                "$ref": "#/definitions/DiffRange"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "digest": {
+            "type": "string"
+          },
+          "original": {
+            "type": "boolean"
+          },
+          "path": {
+            "type": "string"
+          },
+          "repository": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "original",
+          "version",
+          "digest"
+        ],
+        "type": "object"
+      },
+      "SkillRef": {
+        "additionalProperties": false,
+        "properties": {
+          "instance": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "selection": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "selection",
+          "key",
+          "instance",
+          "source",
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "cursor": {
+        "type": "string"
+      },
+      "draft": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "draftScope": {
+        "anyOf": [
+          {
+            "$ref": "#/definitions/DraftScope"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "files": {
+        "items": {
+          "$ref": "#/definitions/ProjectFile"
+        },
+        "type": [
+          "array",
+          "null"
+        ]
+      },
+      "itemId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "runId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "requestId",
+      "threadId",
+      "runId",
+      "cursor",
+      "itemId",
+      "draft"
+    ],
+    "title": "TaskReceipt",
+    "type": "object"
+  },
+  "TerminalCommand": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "repository": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "threadId",
+      "path"
+    ],
+    "title": "TerminalCommand",
+    "type": "object"
+  },
+  "TerminalView": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "id": {
+        "type": "string"
+      },
+      "path": {
+        "type": "string"
+      },
+      "repository": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "state": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "bootId",
+      "threadId",
+      "repository",
+      "path",
+      "state"
+    ],
+    "title": "TerminalView",
+    "type": "object"
+  },
+  "TreeList": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "definitions": {
+      "TreeEntry": {
+        "additionalProperties": false,
+        "properties": {
+          "actualBranch": {
+            "type": "string"
+          },
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "branch": {
+            "type": "string"
+          },
+          "bytes": {
+            "type": "string"
+          },
+          "changes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "confirmation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "generation": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "head": {
+            "type": "string"
+          },
+          "ignored": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "lastRequest": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": "string"
+          },
+          "project": {
+            "type": "string"
+          },
+          "repository": {
+            "type": "string"
+          },
+          "state": {
+            "type": "string"
+          },
+          "threadId": {
+            "type": "string"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/definitions/TreeMember"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "generation",
+          "project",
+          "threadId",
+          "repository",
+          "path",
+          "branch",
+          "actualBranch",
+          "head",
+          "bytes",
+          "users",
+          "changes",
+          "ignored",
+          "blockers",
+          "confirmation",
+          "state",
+          "lastRequest"
+        ],
+        "type": "object"
+      },
+      "TreeMember": {
+        "additionalProperties": false,
+        "properties": {
+          "blocked": {
+            "type": "boolean"
+          },
+          "lastActivity": {
+            "type": "string"
+          },
+          "settled": {
+            "type": "boolean"
+          },
+          "threadId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "threadId",
+          "settled",
+          "lastActivity",
+          "blocked"
+        ],
+        "type": "object"
+      }
+    },
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "entries": {
+        "items": {
+          "$ref": "#/definitions/TreeEntry"
+        },
+        "type": "array"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "entries"
+    ],
+    "title": "TreeList",
+    "type": "object"
+  },
+  "TreeQuery": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId"
+    ],
+    "title": "TreeQuery",
+    "type": "object"
+  },
+  "UpdateReplayLink": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "binding": {
+        "type": "string"
+      },
+      "bootId": {
+        "type": "string"
+      },
+      "code": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "operation": {
+        "type": "string"
+      },
+      "previous": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "requestId": {
+        "type": "string"
+      },
+      "scope": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "ticket": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "version": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "requestId",
+      "version",
+      "scope",
+      "binding",
+      "operation"
+    ],
+    "title": "UpdateReplayLink",
+    "type": "object"
+  },
+  "UploadAttachment": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "digest": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      },
+      "size": {
+        "type": "string"
+      },
+      "threadId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId",
+      "threadId",
+      "name",
+      "size",
+      "digest"
+    ],
+    "title": "UploadAttachment",
+    "type": "object"
+  },
+  "Watch": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "bootId": {
+        "type": "string"
+      },
+      "epoch": {
+        "type": "string"
+      },
+      "serverId": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "serverId",
+      "epoch",
+      "bootId"
+    ],
+    "title": "Watch",
+    "type": "object"
+  }
+}

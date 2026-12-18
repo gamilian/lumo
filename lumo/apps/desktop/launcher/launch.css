@@ -1,0 +1,69 @@
+body {
+  font: 15px/1.55 system-ui;
+  color: #24273b;
+  background: #f6f7fa;
+  margin: 0;
+}
+main {
+  margin: 34px;
+  overflow-wrap: anywhere;
+}
+header,
+footer {
+  color: #626779;
+}
+b {
+  font-size: 23px;
+  color: #5742d2;
+  margin-right: 8px;
+}
+h1 {
+  font-size: 21px;
+  margin: 20px 0 8px;
+}
+p {
+  white-space: pre-line;
+  margin: 0 0 18px;
+}
+nav {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+a {
+  padding: 8px 14px;
+  border-radius: 9px;
+  text-decoration: none;
+  color: white;
+  background: #5742d2;
+}
+a:hover {
+  filter: brightness(0.92);
+}
+#pair {
+  color: #4637ad;
+  background: #e5e2fc;
+}
+footer {
+  font-size: 13px;
+  margin: 22px 0 14px;
+  border-top: 1px solid #dfe1eb;
+  padding-top: 14px;
+}
+#ticket {
+  background: white;
+  padding: 12px;
+  border-radius: 10px;
+  user-select: text;
+  margin-top: 12px;
+}
+summary {
+  cursor: pointer;
+  color: #a03339;
+}
+details p {
+  margin: 8px 0 16px;
+}
+.danger {
+  background: #a03339;
+}
